@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Prepare and track a responsible WhatsApp safety report.">
+  <title>MR LWAZI REPORT SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">ML</span><span>MR LWAZI <b>REPORT SYSTEM</b></span></a>
+    <span class="secure"><i></i> PRIVATE INTAKE PORTAL</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> SAFETY • EVIDENCE • ACCOUNTABILITY</div>
+      <h1>Report harmful activity.<br><em>Responsibly.</em></h1>
+      <p class="hero-copy">Prepare a clear, evidence-based report about suspected abuse in a WhatsApp group. Your submission is recorded here so you can track your case reference.</p>
+      <div class="notice"><span class="notice-icon">i</span><p><b>Important:</b> This is an independent report-preparation portal, not a WhatsApp service. It cannot ban groups, submit reports to WhatsApp, or influence enforcement decisions.</p></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="panel-head"><div><div class="kicker">NEW CASE</div><h2>Submit a report</h2></div><span class="step">01 / 02</span></div>
+        <form id="reportForm">
+          <label for="category">What is the concern?</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>Spam or scams</option>
+            <option>Harassment or threats</option>
+            <option>Impersonation</option>
+            <option>Hate or abusive content</option>
+            <option>Other safety concern</option>
+          </select>
+
+          <label for="groupLink">Group invite link <span class="optional">OPTIONAL</span></label>
+          <input id="groupLink" name="groupLink" type="url" placeholder="https://chat.whatsapp.com/…" autocomplete="off">
+
+          <label for="summary">Describe what happened</label>
+          <textarea id="summary" name="summary" rows="5" minlength="20" maxlength="1500" placeholder="Explain what happened, when it happened, and why you believe it violates WhatsApp's rules. Avoid sharing unnecessary personal information." required></textarea>
+          <div class="field-meta"><span>At least 20 characters</span><span id="charCount">0 / 1500</span></div>
+
+          <label for="contact">Contact detail for your own case follow-up <span class="optional">OPTIONAL</span></label>
+          <input id="contact" name="contact" maxlength="120" placeholder="Email or preferred contact (not sent to WhatsApp)">
+
+          <label for="evidence">Supporting evidence <span class="optional">OPTIONAL · MAX 3 FILES</span></label>
+          <div class="upload-box"><input id="evidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><div class="upload-copy"><span class="upload-icon">↑</span><b>Choose evidence files</b><small>JPG, PNG, WEBP or PDF · up to 8 MB each</small></div></div>
+          <div id="fileList" class="file-list"></div>
+
+          <label class="consent"><input type="checkbox" name="consent" id="consent" required><span>I confirm this report is truthful, submitted in good faith, and that I have permission to share any attached evidence.</span></label>
+          <button class="primary" id="submitBtn" type="submit"><span>Submit case securely</span><span>→</span></button>
+          <p class="form-foot">Do not upload intimate images, passwords, payment details, or evidence you are not authorised to share.</p>
+        </form>
+        <div id="submitResult" class="result" aria-live="polite" hidden></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel track-panel">
+          <div class="kicker">CASE LOOKUP</div><h3>Track a submission</h3>
+          <p>Enter the reference shown after you submit a report.</p>
+          <form id="lookupForm" class="lookup-form">
+            <input id="reference" placeholder="MLR-2026-ABC123" maxlength="40" required>
+            <button type="submit" aria-label="Look up case">→</button>
+          </form>
+          <div id="lookupResult" class="lookup-result" aria-live="polite"></div>
+        </div>
+        <div class="panel steps-panel">
+          <div class="kicker">HOW IT WORKS</div>
+          <div class="step-row"><span>1</span><div><b>Describe the concern</b><p>Give a factual, specific account.</p></div></div>
+          <div class="step-row"><span>2</span><div><b>Attach relevant evidence</b><p>Only share material you are allowed to provide.</p></div></div>
+          <div class="step-row"><span>3</span><div><b>Use WhatsApp's official report flow</b><p>Open WhatsApp and report the group or message in-app.</p></div></div>
+        </div>
+        <div class="official-card">
+          <div class="official-symbol">↗</div><div><b>WhatsApp Help Center</b><p>Learn how to report messages, contacts and groups directly to WhatsApp.</p><a href="https://faq.whatsapp.com/" target="_blank" rel="noopener noreferrer">Open official help center ↗</a></div>
+        </div>
+      </aside>
+    </section>
+    <footer><span>© <span id="year"></span> MR LWAZI TECHNOLOGIES</span><span>Independent community safety tool · Not affiliated with WhatsApp or Meta</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
